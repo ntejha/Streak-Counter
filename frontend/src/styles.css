@@ -1,0 +1,172 @@
+/* Mobile-first styles — phone-friendly, full-screen feel */
+:root {
+  --bg: #071022;
+  --card: #071726;
+  --accent: #ffd166;
+  --muted: #9aa4b2;
+  --phone-width: 100vw;
+  --phone-height: 100vh;
+}
+
+/* base reset */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top, 18px) env(safe-area-inset-right, 18px) env(safe-area-inset-bottom, 22px) env(safe-area-inset-left, 18px);
+  background: linear-gradient(180deg, #071022 0%, #081227 60%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* home app shell (full phone feel) */
+.home {
+  width: var(--phone-width);
+  height: var(--phone-height);
+  border-radius: 0;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-content: flex-start;
+  background: transparent;
+}
+
+/* header row */
+.home > div:first-child {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* horizontal scroller for cards */
+.card-strip {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 12px;
+}
+
+/* card style */
+.card {
+  width: calc(100vw - 60px);
+  max-width: 420px;
+  height: calc(100vh - 220px);
+  flex: 0 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.12));
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  scroll-snap-align: center;
+  position: relative;
+}
+
+/* bigger circle for tap */
+.streak-circle {
+  width: min(72vw, 260px);
+  height: min(72vw, 260px);
+  border-radius: 50%;
+  background: linear-gradient(135deg,#111827,#0b1220);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(18px + 3vw);
+  font-weight: 700;
+  color: var(--accent);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  position: relative;
+}
+
+/* title & message */
+.card-title {
+  margin-top: 18px;
+  font-size: 20px;
+  color: #fff;
+  font-weight: 600;
+  text-align: center;
+}
+.message {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  min-height: 44px;
+  text-align: center;
+  padding: 0 10px;
+}
+
+/* controls */
+.controls {
+  margin-top: auto;
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+}
+.icon-btn {
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 12px 14px;
+  border-radius: 12px;
+  color: #ddd;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* add card tile */
+.add-card {
+  width: calc(100vw - 60px);
+  max-width: 420px;
+  height: calc(100vh - 220px);
+  flex: 0 0 auto;
+  border-radius: 20px;
+  background: linear-gradient(90deg,#06202a,#04202a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  scroll-snap-align: center;
+  color: #7fe3b6;
+  font-weight: 700;
+  cursor: pointer;
+  border: 2px dashed rgba(127,227,182,0.14);
+}
+
+/* confetti canvas covers the card */
+.confetti-canvas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  background: rgba(0,0,0,0.72);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #fff;
+  z-index: 999;
+}
+
+/* small responsive niceties */
+@media(min-width:700px){
+  .home { width: 420px; height: 720px; border-radius: 28px; box-shadow: 0 10px 40px rgba(2,6,23,0.7); }
+  .card { width: 360px; height: 520px; }
+}
